@@ -1,6 +1,7 @@
 import common/result as resultc
 import gleam/int
 import gleam/list.{index_map}
+import gleam/pair
 import gleam/result
 
 pub fn debug(list: List(a)) -> Nil {
@@ -121,4 +122,28 @@ pub fn uncons_guard(
 
 pub fn with_index(list: List(a)) -> List(#(Int, a)) {
   index_map(list, fn(a, i) { #(i, a) })
+}
+
+/// like `list.find`, but removes the found element from the list
+pub fn find_pluck(
+  list: List(a),
+  predicate: fn(a) -> Bool,
+) -> Result(#(a, List(a)), Nil) {
+  let #(maybe_found, new_list) =
+    list.map_fold(list, Error(Nil), fn(acc, a) {
+      case acc {
+        Ok(_) -> #(acc, Ok(a))
+        Error(_) -> {
+          case predicate(a) {
+            True -> #(Ok(a), Error(Nil))
+            False -> #(acc, Ok(a))
+          }
+        }
+      }
+    })
+
+  maybe_found
+  |> result.map(fn(found) {
+    #(found, new_list |> result.values() |> list.reverse())
+  })
 }

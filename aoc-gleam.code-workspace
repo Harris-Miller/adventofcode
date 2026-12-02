@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "gleam/advent2025"
+		},
+		{
+			"path": "gleam/common"
+		},
+		{
+			"path": "inputs"
+		}
+	],
+	"settings": {}
+}

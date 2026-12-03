@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"path": "typescript2"
+		},
+		{
+			"path": "inputs"
+		}
+	],
+	"settings": {
+		"js/ts.experimental.useTsgo": true,
+		"js/ts.tsdk.path": "typescript2/node_modules/typescript",
+		"js/ts.tsdk.promptToUseWorkspaceVersion": true
+	}
+}

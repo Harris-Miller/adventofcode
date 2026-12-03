@@ -1,0 +1,35 @@
+{
+  "name": "typescript2",
+  "private": true,
+  "type": "module",
+  "module": "index.ts",
+  "scripts": {
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint --fix",
+    "lint:check": "oxlint",
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-config-harris": "^0.2.0",
+    "oxlint-tsgolint": "^7.0.2009"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": ">=1.4.5",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "bun",
+      "version": ">=1.4.5",
+      "onFail": "error"
+    }
+  }
+}
